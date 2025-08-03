@@ -1,0 +1,116 @@
+<mxfile>
+  <diagram name="Network Floor Plan - Qwen" id="1">
+    <mxGraphModel dx="1250" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Core Router -->
+        <mxCell value="Core Router<br>(3560-48TS)" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#a0d8ef;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1" x="350" y="100" width="120" height="60"/>
+
+        <!-- Edge Router -->
+        <mxCell value="Edge Router<br>(2911)<br>↓<br>Internet" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" vertex="1" parent="1" x="360" y="20" width="100" height="80"/>
+
+        <!-- Server Segment -->
+        <mxCell value="Server Segment<br>[Switch] --- [Server]<br>[Server]" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;" vertex="1" parent="1" x="500" y="100" width="140" height="80"/>
+
+        <!-- Distribution Switch 1 -->
+        <mxCell value="Distribution Switch 1<br>(2960-24TT)" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" vertex="1" parent="1" x="100" y="200" width="130" height="50"/>
+
+        <!-- Distribution Switch 2 -->
+        <mxCell value="Distribution Switch 2<br>(2960-24T)" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" vertex="1" parent="1" x="300" y="200" width="130" height="50"/>
+
+        <!-- Access Layer Switch 3 -->
+        <mxCell value="Access Layer Switch 3<br>(2960-24T)" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1" x="100" y="300" width="130" height="50"/>
+
+        <!-- Access Layer Switch 4 -->
+        <mxCell value="Access Layer Switch 4<br>(2960-24T)" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1" x="300" y="300" width="130" height="50"/>
+
+        <!-- Workstations for Switch 3 -->
+        <mxCell value="[PC]" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;" vertex="1" parent="1" x="80" y="380" width="40" height="30"/>
+        <mxCell value="[PC]" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;" vertex="1" parent="1" x="140" y="380" width="40" height="30"/>
+        <mxCell value="[PC]" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;" vertex="1" parent="1" x="200" y="380" width="40" height="30"/>
+
+        <!-- Workstations for Switch 4 -->
+        <mxCell value="[PC]" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;" vertex="1" parent="1" x="280" y="380" width="40" height="30"/>
+        <mxCell value="[PC]" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;" vertex="1" parent="1" x="340" y="380" width="40" height="30"/>
+        <mxCell value="[PC]" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;" vertex="1" parent="1" x="400" y="380" width="40" height="30"/>
+
+        <!-- Wireless AP -->
+        <mxCell value="Wireless AP<br>[AP] --- [PC]<br>[PC]" style="shape=cloud;whiteSpace=wrap;html=1;fillColor=#e4f5ec;strokeColor=#27ae60;strokeWidth=2;" vertex="1" parent="1" x="500" y="300" width="120" height="80"/>
+
+        <!-- Connections -->
+
+        <!-- Edge → Core -->
+        <mxCell edge="1" source="1" target="2" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=2;" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Core → Server Switch -->
+        <mxCell edge="1" source="2" target="3" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=2;" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Core → Dist Switch 1 -->
+        <mxCell edge="1" source="2" target="4" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=2;" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Core → Dist Switch 2 -->
+        <mxCell edge="1" source="2" target="5" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=2;" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Dist Switch 1 → Access Switch 3 -->
+        <mxCell edge="1" source="4" target="6" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=2;" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Dist Switch 2 → Access Switch 4 -->
+        <mxCell edge="1" source="5" target="7" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=2;" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Access Switch 3 → PCs -->
+        <mxCell edge="1" style="edgeStyle=orthogonalEdgeStyle;" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+          <source>6</source>
+          <target>8</target>
+        </mxCell>
+        <mxCell edge="1" style="edgeStyle=orthogonalEdgeStyle;" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+          <source>6</source>
+          <target>9</target>
+        </mxCell>
+        <mxCell edge="1" style="edgeStyle=orthogonalEdgeStyle;" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+          <source>6</source>
+          <target>10</target>
+        </mxCell>
+
+        <!-- Access Switch 4 → PCs -->
+        <mxCell edge="1" style="edgeStyle=orthogonalEdgeStyle;" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+          <source>7</source>
+          <target>11</target>
+        </mxCell>
+        <mxCell edge="1" style="edgeStyle=orthogonalEdgeStyle;" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+          <source>7</source>
+          <target>12</target>
+        </mxCell>
+        <mxCell edge="1" style="edgeStyle=orthogonalEdgeStyle;" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+          <source>7</source>
+          <target>13</target>
+        </mxCell>
+
+        <!-- Core → Wireless AP -->
+        <mxCell edge="1" source="2" target="14" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=2;" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
